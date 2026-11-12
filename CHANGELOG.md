@@ -86,3 +86,15 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Added `unigine-superposition` to system packages in common.nix
 
 **Why:** Original nouveau initrd was too large for the ESP. Nouveau loads fine during normal boot without being in the initrd. GLES2 renderer fallback added to prevent Hyprland black screen on old GPUs without NVK Vulkan support.
+
+### Generation 50 — 2026-11-09
+
+**Changes:**
+- Added `kdotool` to system packages for GPU-T window positioning script
+- Nouveau profile: changed `iommu=pt` to `amd_iommu=off` — passthrough mode wasn't enough to fix framebuffer corruption on Tesla-era GPUs (9500 GT)
+- Updated GPU-T binary to latest main branch (built from source) — adds PCI sysfs directory-walking fallback for detecting old GPUs without a loaded driver
+- Set default boot entry to latest nvidia generation
+- Configured KDE to start with empty session (no window restore)
+- Added GPU-T dual-window autostart script
+
+**Why:** 9500 GT caused AMD-Vi page faults and framebuffer corruption even with iommu=pt. Full IOMMU disable needed for Tesla-era nouveau. GPU-T update enables old GPU detection on normal nvidia build without needing nouveau at all.

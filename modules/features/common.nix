@@ -102,6 +102,7 @@
       fio
       gamescope
       unigine-superposition
+      kdotool
     ];
 
     # user
