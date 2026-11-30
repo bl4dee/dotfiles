@@ -31,6 +31,7 @@
     boot.kernelModules = ["kvm-amd"];
     boot.extraModprobeConfig = ''
       options kvm-amd nested=1
+      options it87 ignore_resource_conflict=1
     '';
 
     # zram swap (compressed RAM, essentially free)

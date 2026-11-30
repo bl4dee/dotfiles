@@ -12,9 +12,14 @@ _: {
 
     boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "sd_mod"];
     boot.initrd.kernelModules = [];
-    boot.kernelModules = ["kvm-amd" "nct6775"];
+    boot.kernelModules = ["kvm-amd" "it87"];
     boot.extraModulePackages = [];
 
+    # Root filesystem is btrfs on nvme0n1p2 with subvolumes.
+    # The previous ext4 sda2 entries pointed to a separate, unmounted disk
+    # and bricked any generation built from them ("root user is locked"
+    # was systemd dropping to emergency mode after failing to mount a
+    # nonexistent root). UUIDs verified via `lsblk -f`.
     fileSystems."/" = {
       device = "/dev/disk/by-uuid/98fa7bd9-7c18-4809-9e2d-d958e2f76c8c";
       fsType = "btrfs";
