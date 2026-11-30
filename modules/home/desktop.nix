@@ -50,7 +50,7 @@ _: {
       netbird
       netbird-ui
       remmina
-      protonvpn-gui
+      proton-vpn
 
       # misc
       spotify
