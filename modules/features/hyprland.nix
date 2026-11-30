@@ -13,7 +13,7 @@
     osConfig,
     ...
   }: let
-    noctaliaExe = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia-shell;
+    noctaliaExe = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia;
 
     monitors =
       if osConfig.networking.hostName == "laptop"

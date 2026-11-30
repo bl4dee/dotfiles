@@ -16,7 +16,7 @@
       self.nixosModules.anonymity
       self.nixosModules.networking
       self.nixosModules.flatpak
-      self.nixosModules.openrazer
+      # self.nixosModules.openrazer  # disabled: kernel 6.18.65 API break
       self.nixosModules.homeManager
     ];
 
@@ -28,7 +28,6 @@
     boot.loader.systemd-boot.configurationLimit = 5;
     boot.loader.efi.canTouchEfiVariables = true;
     boot.loader.timeout = 0;
-    boot.initrd.systemd.enable = true;
     boot.kernelModules = ["kvm-amd"];
     boot.extraModprobeConfig = ''
       options kvm-amd nested=1

@@ -98,3 +98,14 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Added GPU-T dual-window autostart script
 
 **Why:** 9500 GT caused AMD-Vi page faults and framebuffer corruption even with iommu=pt. Full IOMMU disable needed for Tesla-era nouveau. GPU-T update enables old GPU detection on normal nvidia build without needing nouveau at all.
+
+### Generation 51 — 2026-11-30
+
+**Changes:**
+- Major flake update: nixpkgs March 2026 → November 2026, kernel 6.18.65, systemd 262.2
+- Removed `boot.initrd.systemd.enable = true` from desktop and laptop configs (scripted initrd removed upstream, systemd initrd is now the only option)
+- Migrated `noctalia-shell` → `noctalia` (v5) in noctalia.nix and hyprland.nix
+- Temporarily disabled openrazer module (kernel 6.18.65 changed `hid_report_raw_event` API, breaks build)
+- CoolerControl updated to latest nixpkgs version
+
+**Why:** System-wide package update (~8 months of nixpkgs changes). OpenRazer disabled as stopgap until the fork is updated for the new kernel HID API. libvirtd failed to start (encrypted credentials issue — pre-existing, unrelated to this update).
