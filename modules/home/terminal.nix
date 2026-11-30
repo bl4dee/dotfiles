@@ -319,6 +319,8 @@ _: {
         "application/xhtml+xml" = "firefox.desktop";
       };
     };
+    # apps (osu!, discord, claude) rewrite mimeapps.list at runtime; always overwrite instead of failing activation
+    xdg.configFile."mimeapps.list".force = true;
 
     programs.wezterm = {
       enable = true;

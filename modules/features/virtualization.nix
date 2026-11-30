@@ -3,11 +3,23 @@ _: {
     virtualisation.docker.enable = true;
     virtualisation.libvirtd = {
       enable = true;
-      qemu.swtpm.enable = true;
+      qemu = {
+        package = pkgs.qemu_kvm;
+        runAsRoot = true;
+        swtpm.enable = true;
+        # OVMF is automatically provided by recent nixpkgs — the explicit
+        # `qemu.ovmf` submodule was removed. (Previously, the absence of an
+        # OVMF package caused libvirtd-config-start to die with
+        # `cp: missing destination file operand` — that's fixed for free here.)
+      };
     };
     virtualisation.spiceUSBRedirection.enable = true;
     services.spice-vdagentd.enable = true;
     services.qemuGuest.enable = true;
+
+    # virt-manager needs dconf for its settings storage
+    programs.virt-manager.enable = true;
+    programs.dconf.enable = true;
 
     # CH341A USB SPI programmer — allow libvirt/user access
     services.udev.extraRules = ''
@@ -16,11 +28,13 @@ _: {
 
     environment.systemPackages = with pkgs; [
       virt-manager
+      virt-viewer       # standalone SPICE console viewer
       qemu
       spice-gtk
       libvirt
       dnsmasq
       phodav
+      virtio-win        # virtio drivers ISO (handy if a Windows guest ever appears)
     ];
   };
 }

@@ -123,3 +123,14 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Added osu-lazer to gaming packages
 
 **Why:** Post-update fixes: Plasma 6.8 session registration changed, motherboard fan control needed out-of-tree driver, Keychron F-keys needed hid_apple, various service and deprecation fixes.
+
+### Generations 58-59 — 2026-11-30
+
+**Changes:**
+- Swapped `osu-lazer` (source build) → `osu-lazer-bin` (official build, same 2026.1117.0)
+- Added `ungoogled-chromium`
+- Forced Home Manager to overwrite `~/.config/mimeapps.list` (`xdg.configFile."mimeapps.list".force = true`)
+- Also committed previously uncommitted edits: LACT daemon only starts when amdgpu is loaded, `gddrescue` → `ddrescue` rename, libvirt qemu_kvm/runAsRoot + virt-manager/dconf/virt-viewer/virtio-win
+- Migrated osu! user data from old macOS install into `~/.local/share/osu` (not in repo)
+
+**Why:** osu! servers reject the nixpkgs source build for online features ("not supported on this version of the game"), only official builds are accepted. Gen 58 failed Home Manager activation because osu! rewrote mimeapps.list at runtime (Discord handler) and a stale `.hm-backup` blocked the backup; gen 59 fixed that with `force = true`.

@@ -42,6 +42,8 @@ _: {
       description = "LACT Daemon";
       after = ["multi-user.target"];
       wantedBy = ["multi-user.target"];
+      # only start when amdgpu kernel module is loaded
+      unitConfig.ConditionPathExists = "/sys/module/amdgpu";
       serviceConfig = {
         ExecStart = "${pkgs.lact}/bin/lact daemon";
         Restart = "on-failure";

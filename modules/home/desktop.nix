@@ -23,6 +23,9 @@ _: {
       zoom-us
       weechat
 
+      # browsers
+      ungoogled-chromium
+
       # productivity
       libreoffice
       odt2txt
@@ -39,7 +42,7 @@ _: {
 
       # gaming
       bottles
-      osu-lazer
+      osu-lazer-bin # official build; source build is rejected by osu! servers for online features
       prismlauncher
       steam
       supertuxkart

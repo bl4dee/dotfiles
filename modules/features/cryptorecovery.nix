@@ -23,7 +23,7 @@ _: {
       foremost            # signature-based file carver
       scalpel             # parallel header/footer carver
       testdisk            # ships photorec for deleted-file carving
-      gddrescue           # ddrescue for damaged drives
+      ddrescue            # for damaged drives
 
       # ----------- filesystem support -----------
       ntfs3g              # NTFS userspace driver fallback (kernel ntfs3 is built-in)
