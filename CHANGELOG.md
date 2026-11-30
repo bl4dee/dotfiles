@@ -109,3 +109,17 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - CoolerControl updated to latest nixpkgs version
 
 **Why:** System-wide package update (~8 months of nixpkgs changes). OpenRazer disabled as stopgap until the fork is updated for the new kernel HID API. libvirtd failed to start (encrypted credentials issue — pre-existing, unrelated to this update).
+
+### Generations 52-57 — 2026-11-30
+
+**Changes:**
+- Fixed Plasma session missing from tuigreet: registered Plasma as UWSM compositor (plasma 6.8+ dropped wayland-sessions .desktop)
+- Fixed kvm-amd → kvm-intel (desktop has i9-12900KF, not AMD)
+- Added out-of-tree it87 kernel module for Gigabyte Z690 UD AX DDR4 IT8689E Super IO fan control
+- Added hid_apple module with fnmode=2 for Keychron keyboard F-key support
+- Fixed libvirtd TPM encrypted credentials (regenerated key)
+- Fixed protonvpn-gui → proton-vpn rename, added home.pointerCursor.enable
+- Removed GPU-T dual window autostart
+- Added osu-lazer to gaming packages
+
+**Why:** Post-update fixes: Plasma 6.8 session registration changed, motherboard fan control needed out-of-tree driver, Keychron F-keys needed hid_apple, various service and deprecation fixes.

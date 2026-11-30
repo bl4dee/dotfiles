@@ -28,10 +28,11 @@
     boot.loader.systemd-boot.configurationLimit = 5;
     boot.loader.efi.canTouchEfiVariables = true;
     boot.loader.timeout = 0;
-    boot.kernelModules = ["kvm-amd"];
+    boot.kernelModules = ["kvm-intel"];
     boot.extraModprobeConfig = ''
-      options kvm-amd nested=1
-      options it87 ignore_resource_conflict=1
+      options kvm-intel nested=1
+      options it87 ignore_resource_conflict=1 force_id=0x8689
+      options hid_apple fnmode=2
     '';
 
     # zram swap (compressed RAM, essentially free)

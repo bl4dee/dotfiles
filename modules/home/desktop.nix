@@ -39,6 +39,7 @@ _: {
 
       # gaming
       bottles
+      osu-lazer
       prismlauncher
       steam
       supertuxkart

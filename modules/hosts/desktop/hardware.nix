@@ -12,8 +12,8 @@ _: {
 
     boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "sd_mod"];
     boot.initrd.kernelModules = [];
-    boot.kernelModules = ["kvm-amd" "it87"];
-    boot.extraModulePackages = [];
+    boot.kernelModules = ["kvm-intel" "it87" "hid_apple"];
+    boot.extraModulePackages = with config.boot.kernelPackages; [it87];
 
     # Root filesystem is btrfs on nvme0n1p2 with subvolumes.
     # The previous ext4 sda2 entries pointed to a separate, unmounted disk
