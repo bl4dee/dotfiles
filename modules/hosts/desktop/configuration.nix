@@ -33,7 +33,15 @@
       options kvm-intel nested=1
       options it87 ignore_resource_conflict=1 force_id=0x8689
       options hid_apple fnmode=2
+      options iwlwifi power_save=0
+      options iwlmvm power_scheme=1
+      options cfg80211 ieee80211_regdom=US
     '';
+
+    # wifi (Intel AX201 CNVi, iwlwifi): no power saving, proper US regdomain
+    # instead of the restrictive world domain "00"
+    networking.networkmanager.wifi.powersave = false;
+    hardware.wirelessRegulatoryDatabase = true;
 
     # zram swap (compressed RAM, essentially free)
     zramSwap = {

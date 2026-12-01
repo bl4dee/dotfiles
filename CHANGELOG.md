@@ -159,3 +159,12 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Added Plasma wallpaper plugins via local packages: `pkgs/plasma-wallpaper-shader.nix` (live GLSL shader wallpapers) and `pkgs/plasma-smart-video-wallpaper-reborn.nix` (video wallpapers)
 
 **Why:** Wanted AirPods features on Linux. The wallpaper packages were already in the working tree from an earlier session and went out with this rebuild.
+
+### Generation 65 — 2026-12-01
+
+**Changes:**
+- Desktop wifi (Intel AX201 CNVi, `iwlwifi`): disabled power saving (`networking.networkmanager.wifi.powersave = false`, `iwlwifi power_save=0`, `iwlmvm power_scheme=1`)
+- Set regulatory domain to US (`cfg80211 ieee80211_regdom=US`, `hardware.wirelessRegulatoryDatabase = true`) instead of the restrictive world domain `00`
+- Baseline before change: -68 dBm on 5 GHz ch 153, VHT (Wi-Fi 5) link, RX 390 / TX 87 Mbit/s, ~29% TX retries; speedtest 88.6 down / 39.6 up Mbit/s
+
+**Why:** Slow wifi from another room. Driver/firmware were already current (iwlwifi fw 89, kernel 6.18). The switch reported a failure only because `flatpak-managed-install` couldn't resolve DNS while NetworkManager restarted; it retries on its own. iwlwifi module options need a reboot to take effect.
