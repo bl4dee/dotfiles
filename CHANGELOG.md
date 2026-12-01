@@ -134,3 +134,12 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Migrated osu! user data from old macOS install into `~/.local/share/osu` (not in repo)
 
 **Why:** osu! servers reject the nixpkgs source build for online features ("not supported on this version of the game"), only official builds are accepted. Gen 58 failed Home Manager activation because osu! rewrote mimeapps.list at runtime (Discord handler) and a stale `.hm-backup` blocked the backup; gen 59 fixed that with `force = true`.
+
+### Generation 60 — 2026-11-30
+
+**Changes:**
+- Sober (Roblox) is now actually managed by nix-flatpak: removed the stray per-user install (1.6.5) so the declared system install takes effect — now Sober 1.8.0 (system, flathub). User data in `~/.var/app/org.vinegarhq.Sober` kept.
+- Enabled `services.flatpak.update.onActivation` and weekly `services.flatpak.update.auto`
+- Removed broken user `sober` flatpak remote (sober.vinegarhq.org/repo, failed GPG summary check) — not in repo
+
+**Why:** Checked Roblox-on-Linux options; Sober is still the only working native player (Wine/Proton blocked by Hyperion, Vinegar is Studio-only). The nix config declared Sober but nix-flatpak skipped it because a user-level copy existed, so it was unmanaged and stale.
