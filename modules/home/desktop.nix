@@ -9,6 +9,7 @@ _: {
 
       # media
       jamesdsp
+      librepods # AirPods features (battery, ANC, ear detection)
       obs-studio
       vlc
       mpv
@@ -20,6 +21,8 @@ _: {
       vectorcraft # Illustrator clone (ArtCraft)
       filmcraft # Premiere clone (ArtCraft)
       pdfcraft # Acrobat clone (ArtCraft)
+      (callPackage ../../pkgs/plasma-wallpaper-shader.nix {}) # live GLSL shader wallpapers
+      (callPackage ../../pkgs/plasma-smart-video-wallpaper-reborn.nix {}) # video wallpapers (PS3 XMB loops in ~/Videos/Wallpapers)
 
       # communication
       signal-desktop

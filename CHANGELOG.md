@@ -151,3 +151,11 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Removed stale imperative `nix profile` install of `protonvpn-gui` 4.15.0 — not in repo
 
 **Why:** Wanted open-source clones of Photoshop/Illustrator/Premiere/Acrobat. Proton VPN appeared not to update on rebuild because the old `~/.nix-profile` copy came first on PATH and shadowed the declared Home Manager package (4.19.1).
+
+### Generation 64 — 2026-12-01
+
+**Changes:**
+- Added `librepods` 0.2.5 (nixpkgs, Home Manager `desktop.nix`): AirPods battery, noise control and ear detection on Linux
+- Added Plasma wallpaper plugins via local packages: `pkgs/plasma-wallpaper-shader.nix` (live GLSL shader wallpapers) and `pkgs/plasma-smart-video-wallpaper-reborn.nix` (video wallpapers)
+
+**Why:** Wanted AirPods features on Linux. The wallpaper packages were already in the working tree from an earlier session and went out with this rebuild.
