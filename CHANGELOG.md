@@ -143,3 +143,11 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Removed broken user `sober` flatpak remote (sober.vinegarhq.org/repo, failed GPG summary check) — not in repo
 
 **Why:** Checked Roblox-on-Linux options; Sober is still the only working native player (Wine/Proton blocked by Hyperion, Vinegar is Studio-only). The nix config declared Sober but nix-flatpak skipped it because a user-level copy existed, so it was unmanaged and stale.
+
+### Generation 61 — 2026-12-01
+
+**Changes:**
+- Added ArtCraft open-source Adobe replacements (nixpkgs, Home Manager `desktop.nix`): `photocraft` 0.23.1 (Photoshop), `vectorcraft` 0.24.1 (Illustrator), `filmcraft` 0.20.1 (Premiere), `pdfcraft` 0.21.1 (Acrobat)
+- Removed stale imperative `nix profile` install of `protonvpn-gui` 4.15.0 — not in repo
+
+**Why:** Wanted open-source clones of Photoshop/Illustrator/Premiere/Acrobat. Proton VPN appeared not to update on rebuild because the old `~/.nix-profile` copy came first on PATH and shadowed the declared Home Manager package (4.19.1).

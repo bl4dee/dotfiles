@@ -16,6 +16,10 @@ _: {
       ffmpeg
       gimp3-with-plugins
       gimp3Plugins.gmic
+      photocraft # Photoshop clone (ArtCraft)
+      vectorcraft # Illustrator clone (ArtCraft)
+      filmcraft # Premiere clone (ArtCraft)
+      pdfcraft # Acrobat clone (ArtCraft)
 
       # communication
       signal-desktop
