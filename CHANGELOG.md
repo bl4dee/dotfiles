@@ -168,3 +168,19 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Baseline before change: -68 dBm on 5 GHz ch 153, VHT (Wi-Fi 5) link, RX 390 / TX 87 Mbit/s, ~29% TX retries; speedtest 88.6 down / 39.6 up Mbit/s
 
 **Why:** Slow wifi from another room. Driver/firmware were already current (iwlwifi fw 89, kernel 6.18). The switch reported a failure only because `flatpak-managed-install` couldn't resolve DNS while NetworkManager restarted; it retries on its own. iwlwifi module options need a reboot to take effect.
+
+### Generation 67 — 2026-12-01
+
+**Changes:**
+- New `modules/features/fonts.nix` (`nixosModules.fonts`), imported on desktop and laptop: system-wide `fonts.packages` with `google-fonts` (full library), Noto incl. CJK + color emoji, Twemoji, Unifont, Liberation, DejaVu, TeX Gyre, Ubuntu, Cantarell, Adwaita, Overpass, Geist, Recursive, Libertinus, EB Garamond, Junicode, League of Moveable Type, Atkinson Hyperlegible Next, M+, mono fonts (JetBrains Mono, Fira Code, Cascadia, Iosevka, Hack, Victor Mono, Monaspace, Commit Mono, Intel One Mono, Maple Mono, Departure Mono), Nerd Fonts (Symbols, FiraCode, Iosevka, Hack, CaskaydiaCove, Meslo, UbuntuMono, GeistMono), and icon fonts (Font Awesome, Material Design Icons, Material Symbols). Also `enableDefaultPackages` and `fontDir.enable`.
+- Vesktop moved from nixpkgs (Home Manager `desktop.nix`) to flatpak `dev.vencord.Vesktop` (`flatpak.nix`)
+
+**Why:** Wanted a large set of free/open-source fonts available system-wide. Costs ~6 GB (mostly google-fonts, Iosevka, Noto CJK); drop `google-fonts` first if space or font-menu length becomes a problem. Vesktop: nixpkgs lagged at 1.6.9, which broke on Discord/Vencord updates; the change was already in the working tree and went out with this rebuild.
+
+### Generation 68 — 2026-12-02
+
+**Changes:**
+- New flake input `claude-desktop` (`github:poeck/claude-desktop-nix-flake`, follows nixpkgs), which packages Anthropic's official Linux beta `.deb`
+- New `modules/features/claude-desktop.nix` (`nixosModules.claudeDesktop`), imported on desktop: `programs.claude-desktop.enable = true` (claude-desktop 2.9939.4). The module also enables an xdg portal with the GTK backend.
+
+**Why:** Wanted the Claude desktop app (Chat, Cowork, Claude Code) on Linux. Anthropic only ships it as a Debian/Ubuntu `.deb`, so it comes in through a flake that wraps the official package. Beta limits: no Computer Use, no voice input. Run `nix flake update claude-desktop` to pick up new versions.

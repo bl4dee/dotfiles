@@ -16,6 +16,8 @@
       self.nixosModules.anonymity
       self.nixosModules.networking
       self.nixosModules.flatpak
+      self.nixosModules.claudeDesktop
+      self.nixosModules.fonts
       # self.nixosModules.openrazer  # disabled: kernel 6.18.65 API break
       self.nixosModules.homeManager
     ];

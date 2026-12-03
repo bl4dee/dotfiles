@@ -20,6 +20,7 @@
       self.nixosModules.anonymity
       self.nixosModules.networking
       self.nixosModules.flatpak
+      self.nixosModules.fonts
       self.nixosModules.homeManager
       # no openrazer: that fork carries the desktop case's LED controller
     ];

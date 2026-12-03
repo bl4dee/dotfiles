@@ -26,7 +26,7 @@ _: {
 
       # communication
       signal-desktop
-      vesktop
+      # vesktop: moved to flatpak (dev.vencord.Vesktop); nixpkgs lagged at 1.6.9, which Discord/Vencord updates broke
       zoom-us
       weechat
 
