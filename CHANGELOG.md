@@ -184,3 +184,10 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - New `modules/features/claude-desktop.nix` (`nixosModules.claudeDesktop`), imported on desktop: `programs.claude-desktop.enable = true` (claude-desktop 2.9939.4). The module also enables an xdg portal with the GTK backend.
 
 **Why:** Wanted the Claude desktop app (Chat, Cowork, Claude Code) on Linux. Anthropic only ships it as a Debian/Ubuntu `.deb`, so it comes in through a flake that wraps the official package. Beta limits: no Computer Use, no voice input. Run `nix flake update claude-desktop` to pick up new versions.
+
+### Generation 69 — 2026-12-02
+
+**Changes:**
+- `modules/features/claude-desktop.nix`: build claude-desktop with a patched `xdg-utils` whose `xdg-open` runs `unset LD_LIBRARY_PATH` before calling the real `xdg-open`
+
+**Why:** "Continue with Google" in Claude desktop opened a window that closed right away. The app wrapper adds its own libs to `LD_LIBRARY_PATH`, including nss 3.125. The Firefox it launches inherited that path and failed on start with `version NSS_3.126 not found`, so the Google sign-in page never loaded.
