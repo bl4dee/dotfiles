@@ -17,8 +17,11 @@
 in
   appimageTools.wrapType2 {
     inherit pname version src;
-    # bubblewrap is what the per-game Sandbox uses
-    extraPkgs = pkgs: with pkgs; [bubblewrap];
+    # bubblewrap is what the per-game Sandbox uses.
+    # python3: Proton's launcher is `#!/usr/bin/env python3`. The game sandbox mounts a
+    # tmpfs over /run, which hides /run/current-system, and doesn't bind /.host-etc, so
+    # PATH only finds python if it's in this FHS env's /usr/bin.
+    extraPkgs = pkgs: with pkgs; [bubblewrap python3];
     extraInstallCommands = ''
       for d in ${contents}/*.desktop ${contents}/usr/share/applications/*.desktop; do
         [ -f "$d" ] || continue

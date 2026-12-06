@@ -209,3 +209,9 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - New `pkgs/heronite.nix`: Heronite 2.1.0 game launcher (not in nixpkgs), wrapping the official AppImage with `appimageTools.wrapType2` and bundling `bubblewrap` for its per-game sandbox. The release's `SHA256SUMS` and AppImage were verified with minisign against the public key in Heronite's updater (`crates/update/src/lib.rs`) before pinning the hash
 
 **Why:** Wanted a launcher that can sandbox Windows games (no network, no home folder) instead of running them with full user access through plain Wine/Proton. Heronite's self-updater can't write to the Nix store; update by bumping the version in `pkgs/heronite.nix` after verifying the new release's signature. The sandbox runs nested inside the AppImage's FHS bubblewrap; not yet confirmed working.
+
+### Generation 77 — 2026-12-05
+
+**Changes:** `pkgs/heronite.nix`: added `python3` to the FHS env's `extraPkgs`
+
+**Why:** Every sandboxed Proton launch from Heronite failed with `env: 'python3': No such file or directory` (exit 127). Proton's launcher is `#!/usr/bin/env python3`, and the per-game sandbox mounts a tmpfs over `/run` (hiding `/run/current-system/sw/bin`) and doesn't bind `/.host-etc` (so `/etc/profiles/per-user/*/bin` is dangling). Putting python3 in the FHS env's `/usr/bin` makes it visible, since the sandbox binds `/usr`. Heronite must be fully quit and restarted to pick up the new env.
