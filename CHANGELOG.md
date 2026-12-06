@@ -201,3 +201,11 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Added `modules/features/fortnite-eac.nix` and `pkgs/cachyos-eac/` (CachyOS signed EAC kernel specialisation), but the import in `hosts/desktop/configuration.nix` is **commented out**, so none of it is active
 
 **Why:** Obsidian 1.15.1 on Electron >=44.11.5/45.4.0 threw `Cannot read properties of undefined (reading 'origin')` at startup, never finished indexing, and couldn't rename notes (stuck as "Untitled"); see NixOS/nixpkgs#594743. GSD hooks were failing with `node: command not found`. Geekbench and Faugus were wanted for benchmarking and running Windows apps. The first `switch` attempt froze the PC mid-build (no OOM or GPU error logged; likely memory pressure from 24 parallel jobs on 15 GB RAM), so later rebuilds used `--max-jobs 4`. The Fortnite EAC module was left disabled because it re-signs boot files for Secure Boot and should be turned on deliberately.
+
+### Generations 73-75 — 2026-12-05
+
+**Changes:**
+- `desktop.nix`: added `qbittorrent`; briefly added `hydralauncher`, then removed it along with `faugus-launcher`
+- New `pkgs/heronite.nix`: Heronite 2.1.0 game launcher (not in nixpkgs), wrapping the official AppImage with `appimageTools.wrapType2` and bundling `bubblewrap` for its per-game sandbox. The release's `SHA256SUMS` and AppImage were verified with minisign against the public key in Heronite's updater (`crates/update/src/lib.rs`) before pinning the hash
+
+**Why:** Wanted a launcher that can sandbox Windows games (no network, no home folder) instead of running them with full user access through plain Wine/Proton. Heronite's self-updater can't write to the Nix store; update by bumping the version in `pkgs/heronite.nix` after verifying the new release's signature. The sandbox runs nested inside the AppImage's FHS bubblewrap; not yet confirmed working.
