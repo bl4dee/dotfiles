@@ -215,3 +215,11 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 **Changes:** `pkgs/heronite.nix`: added `python3` to the FHS env's `extraPkgs`
 
 **Why:** Every sandboxed Proton launch from Heronite failed with `env: 'python3': No such file or directory` (exit 127). Proton's launcher is `#!/usr/bin/env python3`, and the per-game sandbox mounts a tmpfs over `/run` (hiding `/run/current-system/sw/bin`) and doesn't bind `/.host-etc` (so `/etc/profiles/per-user/*/bin` is dangling). Putting python3 in the FHS env's `/usr/bin` makes it visible, since the sandbox binds `/usr`. Heronite must be fully quit and restarted to pick up the new env.
+
+### Generation 78 — 2026-12-05
+
+**Changes:**
+- `pkgs/heronite.nix`: `multiArch = true` (32-bit libs and `/lib/ld-linux.so.2` in the FHS env) and `gnutls` added to `extraPkgs`
+- AB Download Manager: added in gen 77 (`pkgs/ab-download-manager.nix`, official 1.11.4 tarball checked against GitHub's asset digest), then removed in gen 78 at the user's request; package file deleted
+
+**Why:** 32-bit Windows programs (e.g. game installers) failed in Heronite's sandbox with `/lib/ld-linux.so.2: could not open` / error 731, because the AppImage FHS env only had 64-bit libs and Wine's 32-bit loader was missing. gnutls fixes Wine's `failed to load libgnutls` (no TLS/crypto). Confirmed: a 32-bit installer now runs sandboxed.

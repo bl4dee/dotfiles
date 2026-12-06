@@ -21,7 +21,12 @@ in
     # python3: Proton's launcher is `#!/usr/bin/env python3`. The game sandbox mounts a
     # tmpfs over /run, which hides /run/current-system, and doesn't bind /.host-etc, so
     # PATH only finds python if it's in this FHS env's /usr/bin.
-    extraPkgs = pkgs: with pkgs; [bubblewrap python3];
+    # multiArch: 32-bit libs + /lib/ld-linux.so.2. Without it, 32-bit .exe files
+    # (most installers, e.g. setup.exe) fail with "ld-linux.so.2: could not open" /
+    # error 731, since Wine's 32-bit loader isn't in the sandbox.
+    # gnutls: Wine's TLS/crypto ("failed to load libgnutls").
+    multiArch = true;
+    extraPkgs = pkgs: with pkgs; [bubblewrap python3 gnutls];
     extraInstallCommands = ''
       for d in ${contents}/*.desktop ${contents}/usr/share/applications/*.desktop; do
         [ -f "$d" ] || continue
