@@ -49,6 +49,7 @@ _: {
 
       # gaming
       bottles
+      faugus-launcher # run Windows games/apps via UMU-Launcher (Proton outside Steam)
       osu-lazer-bin # official build; source build is rejected by osu! servers for online features
       prismlauncher
       steam

@@ -32,6 +32,7 @@ _: {
       zig
 
       # typescript/javascript
+      nodejs # also needed by GSD Claude Code hooks
       bun
       typescript-language-server
       prettierd
@@ -61,6 +62,7 @@ _: {
 
       # hardware tools
       imsprog
+      geekbench # v7, CPU/GPU benchmark
 
       # security and pentesting
       nmap

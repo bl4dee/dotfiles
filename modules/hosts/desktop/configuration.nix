@@ -18,6 +18,7 @@
       self.nixosModules.flatpak
       self.nixosModules.claudeDesktop
       self.nixosModules.fonts
+      # self.nixosModules.fortniteEac  # disabled for now: touches boot/Secure Boot; re-enable deliberately
       # self.nixosModules.openrazer  # disabled: kernel 6.18.65 API break
       self.nixosModules.homeManager
     ];

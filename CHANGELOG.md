@@ -191,3 +191,13 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - `modules/features/claude-desktop.nix`: build claude-desktop with a patched `xdg-utils` whose `xdg-open` runs `unset LD_LIBRARY_PATH` before calling the real `xdg-open`
 
 **Why:** "Continue with Google" in Claude desktop opened a window that closed right away. The app wrapper adds its own libs to `LD_LIBRARY_PATH`, including nss 3.125. The Firefox it launches inherited that path and failed on start with `version NSS_3.126 not found`, so the Google sign-in page never loaded.
+
+### Generations 70-72 — 2026-12-05
+
+**Changes:**
+- nixpkgs bumped `e713fda` (2026-11-29) → `c555305` (2026-12-01). Brings the upstream Obsidian fix (NixOS/nixpkgs#595024): Obsidian now runs on Electron 43.8.12 instead of 45.4.1
+- `development.nix`: added `nodejs` (needed by the GSD Claude Code hooks) and `geekbench` (v7, run with `geekbench7`)
+- `desktop.nix`: added `faugus-launcher` (Windows games/apps via UMU-Launcher)
+- Added `modules/features/fortnite-eac.nix` and `pkgs/cachyos-eac/` (CachyOS signed EAC kernel specialisation), but the import in `hosts/desktop/configuration.nix` is **commented out**, so none of it is active
+
+**Why:** Obsidian 1.15.1 on Electron >=44.11.5/45.4.0 threw `Cannot read properties of undefined (reading 'origin')` at startup, never finished indexing, and couldn't rename notes (stuck as "Untitled"); see NixOS/nixpkgs#594743. GSD hooks were failing with `node: command not found`. Geekbench and Faugus were wanted for benchmarking and running Windows apps. The first `switch` attempt froze the PC mid-build (no OOM or GPU error logged; likely memory pressure from 24 parallel jobs on 15 GB RAM), so later rebuilds used `--max-jobs 4`. The Fortnite EAC module was left disabled because it re-signs boot files for Secure Boot and should be turned on deliberately.
