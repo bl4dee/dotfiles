@@ -81,6 +81,7 @@ _: {
 
     # APFS read/write kernel module (linux-apfs-rw via DKMS).
     # Provides `mount -t apfs ...` natively.
-    boot.extraModulePackages = [ config.boot.kernelPackages.apfs ];
+    # Optional: the EAC boot (nixos-eac) uses CachyOS's signed kernel, which has no apfs package.
+    boot.extraModulePackages = builtins.filter (p: p != null) [ (config.boot.kernelPackages.apfs or null) ];
   };
 }

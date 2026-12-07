@@ -223,3 +223,23 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - AB Download Manager: added in gen 77 (`pkgs/ab-download-manager.nix`, official 1.11.4 tarball checked against GitHub's asset digest), then removed in gen 78 at the user's request; package file deleted
 
 **Why:** 32-bit Windows programs (e.g. game installers) failed in Heronite's sandbox with `/lib/ld-linux.so.2: could not open` / error 731, because the AppImage FHS env only had 64-bit libs and Wine's 32-bit loader was missing. gnutls fixes Wine's `failed to load libgnutls` (no TLS/crypto). Confirmed: a 32-bit installer now runs sandboxed.
+
+### Generation 79 — 2026-12-06
+
+**Changes:**
+- `flake.nix`: added `lanzaboote` (v1.2.0) and `nixos-eac` (github:jaxxen-dev/nixos-eac) inputs
+- `hosts/desktop/configuration.nix`: lanzaboote replaces systemd-boot (`pkiBundle = /var/lib/sbctl`, `autoGenerateKeys`, `autoEnrollKeys` with Microsoft keys kept); `eac.enable` + `eac.autoEnrollKeys.enable` on the nvidia desktop
+- `features/nvidia.nix`: `hardware.nvidia.open = true` (nixos-eac requires it; CachyOS only signs nvidia-open)
+- `features/fortnite-eac.nix`: cut down to the `epic-games` launcher wrapper; old hand-made CachyOS EAC specialisation and `pkgs/cachyos-eac/` removed (nixos-eac replaces them)
+- `cryptorecovery.nix` (apfs) and `hosts/desktop/hardware.nix` (it87): out-of-tree module packages made optional, since the EAC system's CachyOS kernel has neither
+
+**Why:** Fortnite on Linux (Epic's EAC Linux v2 beta, 2026-12-02). EAC needs a boot chain signed by a distro key Epic trusts; NixOS has none, so nixos-eac boots a second NixOS system on CachyOS's signed EAC kernel + signed nvidia-open modules through CachyOS's signed systemd-boot. Normal boots stay on the regular kernel, signed by lanzaboote.
+
+## Fortnite / EAC
+
+One-time firmware setup (done 2026-12-06):
+1. `nixos-rebuild boot` with lanzaboote, reboot: lanzaboote generates sbctl keys and prepares auto-enrollment.
+2. The Gigabyte BIOS installed its factory keys when Secure Boot was first turned on, so enrollment never happened ("invalid boot signature"). Fix: BIOS → Secure Boot Mode: Custom → Key Management → delete all keys / Reset To Setup Mode, answer **No** to installing factory keys, keep Secure Boot off, boot once so systemd-boot enrolls the keys (`mokutil --pk` shows `CN=Platform Key`).
+3. Turn Secure Boot on (don't restore factory keys). `eac-auto-enroll.service` then appends the CachyOS EAC CA to db (backups in `/var/lib/nixos-eac/`) and creates firmware entry `NixOS EAC`.
+
+Day to day: `sudo eac-boot` reboots once into the EAC system; `sudo eac-status` checks it there; `epic-games` starts the Epic launcher AppImage from ~/Downloads. If the EAC service won't install: `sudo easyanticheat_eos authorizeuser --uid=1000`.

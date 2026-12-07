@@ -22,6 +22,13 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Secure Boot (needed by nixos-eac)
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Fortnite / Easy Anti-Cheat Linux v2: boots CachyOS's signed EAC kernel
+    nixos-eac.url = "github:jaxxen-dev/nixos-eac";
     # don't follow nixpkgs here, keeps flakehub cache hits
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
   };

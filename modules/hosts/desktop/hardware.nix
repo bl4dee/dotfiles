@@ -13,7 +13,9 @@ _: {
     boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "sd_mod"];
     boot.initrd.kernelModules = [];
     boot.kernelModules = ["kvm-intel" "it87" "hid_apple"];
-    boot.extraModulePackages = with config.boot.kernelPackages; [it87];
+    # it87 out-of-tree driver; optional because the EAC boot (nixos-eac) uses CachyOS's signed
+    # kernel, which has no such package (its in-tree it87 is used there).
+    boot.extraModulePackages = builtins.filter (p: p != null) [(config.boot.kernelPackages.it87 or null)];
 
     # Root filesystem is btrfs on nvme0n1p2 with subvolumes.
     # The previous ext4 sda2 entries pointed to a separate, unmounted disk

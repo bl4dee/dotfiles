@@ -3,7 +3,11 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.desktopBase = {pkgs, ...}: {
+  flake.nixosModules.desktopBase = {
+    pkgs,
+    lib,
+    ...
+  }: {
     imports = [
       self.nixosModules.desktopHardware
       self.nixosModules.determinate
@@ -18,7 +22,7 @@
       self.nixosModules.flatpak
       self.nixosModules.claudeDesktop
       self.nixosModules.fonts
-      # self.nixosModules.fortniteEac  # disabled for now: touches boot/Secure Boot; re-enable deliberately
+      inputs.lanzaboote.nixosModules.lanzaboote
       # self.nixosModules.openrazer  # disabled: kernel 6.18.65 API break
       self.nixosModules.homeManager
     ];
@@ -27,8 +31,15 @@
 
     networking.hostName = "desktop";
 
-    boot.loader.systemd-boot.enable = true;
+    # lanzaboote replaces systemd-boot (signed boot files for Secure Boot)
+    boot.loader.systemd-boot.enable = lib.mkForce false;
     boot.loader.systemd-boot.configurationLimit = 5;
+    boot.lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+      autoGenerateKeys.enable = true;
+      autoEnrollKeys.enable = true; # keeps Microsoft keys (GPU option ROMs) by default
+    };
     boot.loader.efi.canTouchEfiVariables = true;
     boot.loader.timeout = 0;
     boot.kernelModules = ["kvm-intel"];
@@ -90,7 +101,13 @@
     imports = [
       self.nixosModules.desktopBase
       self.nixosModules.nvidia
+      self.nixosModules.fortniteEac
+      inputs.nixos-eac.nixosModules.default
     ];
+    eac = {
+      enable = true;
+      autoEnrollKeys.enable = true;
+    };
   };
 
   # nouveau desktop: for old GPUs (Kepler, Fermi, etc.)

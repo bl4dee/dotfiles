@@ -11,7 +11,8 @@ _: {
       modesetting.enable = true;
       powerManagement.enable = false;
       powerManagement.finegrained = false;
-      open = false;
+      # open kernel modules (Turing+): required by nixos-eac, CachyOS only signs nvidia-open
+      open = true;
       nvidiaSettings = true;
       package = config.boot.kernelPackages.nvidiaPackages.production;
     };
