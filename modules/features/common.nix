@@ -117,6 +117,7 @@
         "wireshark"
         "docker"
         "video"
+        "gamemode" # lets gamemoded switch the CPU governor via polkit
       ];
       shell = pkgs.zsh;
     };

@@ -235,6 +235,15 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** Fortnite on Linux (Epic's EAC Linux v2 beta, 2026-12-02). EAC needs a boot chain signed by a distro key Epic trusts; NixOS has none, so nixos-eac boots a second NixOS system on CachyOS's signed EAC kernel + signed nvidia-open modules through CachyOS's signed systemd-boot. Normal boots stay on the regular kernel, signed by lanzaboote.
 
+### Generation 80 — 2026-12-06
+
+**Changes:**
+- `features/common.nix`: user `blink` added to the `gamemode` group
+- `hosts/desktop/configuration.nix`: gamemode `gpu.gpu_device = 1`
+- `features/fortnite-eac.nix`: `epic-games` now watches for `FortniteClient-Win64-Shipping.exe` and requests gamemode for its PID (`gamemoded -r<pid>`) while it runs
+
+**Why:** Fortnite works (EAC accepted the nixos-eac boot), but gamemode never applied: the Epic launcher can't start games via `gamemoderun`, the CPU governor change failed with polkit "Not authorized" (user wasn't in the `gamemode` group), and GPU tweaks were skipped because the NVIDIA card is `card1`, not `card0`. Built with `nixos-rebuild boot` (not switch) because it was run from the EAC boot, whose NVIDIA module version differs from the regular system's; `sudo eac-boot` picks up the new EAC system.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):

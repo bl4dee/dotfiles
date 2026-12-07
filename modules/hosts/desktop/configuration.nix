@@ -76,6 +76,7 @@
         };
         gpu = {
           apply_gpu_optimisations = "accept-responsibility";
+          gpu_device = 1; # the NVIDIA card is /sys/class/drm/card1 (no card0)
           nv_powermizer_mode = 1; # prefer maximum performance
         };
         cpu = {

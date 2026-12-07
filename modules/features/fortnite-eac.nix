@@ -16,7 +16,7 @@ _: {
     extraLibs = lib.makeLibraryPath (with pkgs; [libgpg-error libgcrypt e2fsprogs gmp]);
     epic-games = pkgs.writeShellApplication {
       name = "epic-games";
-      runtimeInputs = with pkgs; [coreutils findutils appimage-run libnotify];
+      runtimeInputs = with pkgs; [coreutils findutils appimage-run libnotify procps gamemode];
       text = ''
         img=$(find "$HOME/Downloads" -maxdepth 1 -name 'EpicGamesLauncher*.AppImage' -printf '%T@ %p\n' 2>/dev/null \
           | sort -rn | head -n1 | cut -d' ' -f2- || true)
@@ -27,8 +27,25 @@ _: {
         fi
         r="$HOME/.cache/appimage-run/$(sha256sum "$img" | cut -d' ' -f1)"
         [ -x "$r/AppRun" ] || appimage-run -x "$r" "$img" >/dev/null
+        # The launcher can't start games through gamemoderun, so watch for the Fortnite client
+        # and request gamemode for its PID (CPU governor, P-core pinning, renice) while it runs.
+        (
+          while true; do
+            pid=$(pgrep -f 'FortniteClient-Win64-Shipping\.exe' | head -n1 || true)
+            if [ -n "$pid" ]; then
+              gamemoded -r"$pid" >/dev/null 2>&1 &
+              req=$!
+              while kill -0 "$pid" 2>/dev/null; do sleep 5; done
+              kill "$req" 2>/dev/null || true
+            fi
+            sleep 5
+          done
+        ) &
+        watcher=$!
+        trap 'kill "$watcher" 2>/dev/null || true' EXIT
+
         export LD_LIBRARY_PATH="${extraLibs}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-        exec ${steamRun}/bin/steam-run "$r/AppRun" "$@"
+        ${steamRun}/bin/steam-run "$r/AppRun" "$@"
       '';
     };
     epic-desktop = pkgs.makeDesktopItem {
