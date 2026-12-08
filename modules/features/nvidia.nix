@@ -17,6 +17,15 @@ _: {
       package = config.boot.kernelPackages.nvidiaPackages.production;
     };
 
+    # NVIDIA shader disk cache (OpenGL + Vulkan, so also DXVK/vkd3d games under Proton):
+    # default cap is 1 GB and the driver prunes old entries, which makes big games like
+    # Fortnite recompile shaders mid-match (stutter). 10 GB + no cleanup. Set system-wide:
+    # per-game launch options reportedly don't always take effect.
+    environment.variables = {
+      __GL_SHADER_DISK_CACHE_SIZE = "10737418240";
+      __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
+    };
+
     # Disable PCIe Active State Power Management (ASPM).
     # On Linux, ASPM causes NVIDIA GPUs to get stuck at PCIe Gen 1 (2.5 GT/s)
     # instead of Gen 3 (8.0 GT/s), tanking bandwidth and producing 10-15 FPS

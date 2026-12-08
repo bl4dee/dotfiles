@@ -244,6 +244,12 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** Fortnite works (EAC accepted the nixos-eac boot), but gamemode never applied: the Epic launcher can't start games via `gamemoderun`, the CPU governor change failed with polkit "Not authorized" (user wasn't in the `gamemode` group), and GPU tweaks were skipped because the NVIDIA card is `card1`, not `card0`. Built with `nixos-rebuild boot` (not switch) because it was run from the EAC boot, whose NVIDIA module version differs from the regular system's; `sudo eac-boot` picks up the new EAC system.
 
+### Generation 81 — 2026-12-07
+
+**Changes:** nvidia.nix sets `__GL_SHADER_DISK_CACHE_SIZE=10737418240` (10 GB) and `__GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1` system-wide.
+
+**Why:** NVIDIA's shader disk cache defaults to 1 GB and prunes old entries. `~/.cache/nvidia/GLCache` was already at ~900 MB from Fortnite, so shaders were being recompiled mid-match (stutter in fights). Set system-wide because per-game launch options reportedly don't always take effect.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
