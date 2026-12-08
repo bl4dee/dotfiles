@@ -102,7 +102,7 @@
     imports = [
       self.nixosModules.desktopBase
       self.nixosModules.nvidia
-      self.nixosModules.fortniteEac
+      inputs.fortnite-fps.nixosModules.default
       inputs.nixos-eac.nixosModules.default
     ];
     eac = {

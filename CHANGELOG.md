@@ -250,6 +250,15 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** NVIDIA's shader disk cache defaults to 1 GB and prunes old entries. `~/.cache/nvidia/GLCache` was already at ~900 MB from Fortnite, so shaders were being recompiled mid-match (stutter in fights). Set system-wide because per-game launch options reportedly don't always take effect.
 
+### Generations 82–84 — 2026-12-08
+
+**Changes:** Replaced the local `fortniteEac` module (modules/features/fortnite-eac.nix, now deleted) with the module from my public guide, github:bl4dee/fortnite-linux-fps-guide (`inputs.fortnite-fps.nixosModules.default`). Gens 82–84 were test builds against a local copy of it. The module provides:
+- `epic-games`: auto-pins to the P-cores (`/sys/devices/cpu_core/cpus`), sets `VKD3D_DISABLE_EXTENSIONS=VK_NV_raw_access_chains` (Xid 109 fix for Performance mode), sets `APPIMAGE` so the launcher can update itself, restarts it after an update, and removes old unpacked copies.
+- A `performance-power-profile` service hooked to power-profiles-daemon (`powerprofilesctl set performance` at boot).
+- 10 GB NVIDIA/Mesa shader cache.
+
+**Why:** Make the Fortnite FPS setup automatic and shareable. Found during testing: `powerManagement.cpuFreqGovernor` fails to build with the nixos-eac kernel (no `cpupower`); power-profiles-daemon overrides the governor anyway; `wantedBy = multi-user.target` made an ordering cycle with power-profiles-daemon; the launcher's "Update failed" dialog was caused by `APPIMAGE` being unset. Verified in game: pinned to 0-15, Xid fix present, profile performance, no Xid errors, launcher updated 0.130 → 0.131 automatically.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):

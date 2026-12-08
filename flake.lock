@@ -180,6 +180,21 @@
         "type": "github"
       }
     },
+    "fortnite-fps": {
+      "locked": {
+        "lastModified": 1796755391,
+        "narHash": "sha256-JlPUOPWS1kGpqM5hSoBw7YwSRsIrUkqye5UIODI/LYo=",
+        "owner": "bl4dee",
+        "repo": "fortnite-linux-fps-guide",
+        "rev": "365450e687603c22e47bc6132526b98e34798f8a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bl4dee",
+        "repo": "fortnite-linux-fps-guide",
+        "type": "github"
+      }
+    },
     "git-hooks-nix": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -467,6 +482,7 @@
         "claude-desktop": "claude-desktop",
         "determinate": "determinate",
         "flake-parts": "flake-parts_2",
+        "fortnite-fps": "fortnite-fps",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "lanzaboote": "lanzaboote",

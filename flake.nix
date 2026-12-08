@@ -29,6 +29,8 @@
     };
     # Fortnite / Easy Anti-Cheat Linux v2: boots CachyOS's signed EAC kernel
     nixos-eac.url = "github:jaxxen-dev/nixos-eac";
+    # Epic launcher wrapper + Fortnite FPS settings (my public guide)
+    fortnite-fps.url = "github:bl4dee/fortnite-linux-fps-guide";
     # don't follow nixpkgs here, keeps flakehub cache hits
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
   };
