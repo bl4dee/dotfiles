@@ -259,6 +259,12 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** Make the Fortnite FPS setup automatic and shareable. Found during testing: `powerManagement.cpuFreqGovernor` fails to build with the nixos-eac kernel (no `cpupower`); power-profiles-daemon overrides the governor anyway; `wantedBy = multi-user.target` made an ordering cycle with power-profiles-daemon; the launcher's "Update failed" dialog was caused by `APPIMAGE` being unset. Verified in game: pinned to 0-15, Xid fix present, profile performance, no Xid errors, launcher updated 0.130 → 0.131 automatically.
 
+### Generation 85 — 2026-12-08
+
+**Changes:** No config changes since commit 131a1d0; first generation built from the committed config with `fortnite-fps` pointing at GitHub (github:bl4dee/fortnite-linux-fps-guide/365450e) instead of the local test copy.
+
+**Why:** Install the tested launcher wrapper (self-update fix) permanently.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
