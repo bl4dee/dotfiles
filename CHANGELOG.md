@@ -265,6 +265,12 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** Install the tested launcher wrapper (self-update fix) permanently.
 
+### Generation 86 — 2026-12-08
+
+**Changes:** New `eacBootEverywhere` module in hosts/desktop/configuration.nix: inside the EAC system (`config.eac.isEacSystem`), installs an `eac-boot` that forwards to `/nix/var/nix/profiles/system/sw/bin/eac-boot`. The normal system keeps nixos-eac's own `eac-boot`.
+
+**Why:** nixos-eac only installs `eac-boot` in the normal system, so `sudo eac-boot` failed with "command not found" whenever run from inside the EAC boot.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):

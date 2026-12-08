@@ -104,11 +104,25 @@
       self.nixosModules.nvidia
       inputs.fortnite-fps.nixosModules.default
       inputs.nixos-eac.nixosModules.default
+      self.nixosModules.eacBootEverywhere
     ];
     eac = {
       enable = true;
       autoEnrollKeys.enable = true;
     };
+  };
+
+  # nixos-eac only installs eac-boot in the normal system; inside the EAC boot,
+  # forward to the current system profile's copy so `sudo eac-boot` works everywhere.
+  flake.nixosModules.eacBootEverywhere = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: {
+    environment.systemPackages = lib.mkIf config.eac.isEacSystem [
+      (pkgs.writeShellScriptBin "eac-boot" ''exec /nix/var/nix/profiles/system/sw/bin/eac-boot "$@"'')
+    ];
   };
 
   # nouveau desktop: for old GPUs (Kepler, Fermi, etc.)
