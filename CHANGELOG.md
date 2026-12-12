@@ -314,6 +314,12 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** Make the [model] profile actually load, and drop a model that's too slow on 12 GB.
 
+### Generation 94 — 2026-12-12
+
+**Changes:** `local-ai.nix`: home-manager writes `~/.local/share/applications/Jan.desktop`, a copy of Jan's launcher file with `Categories=Utility;Development;` added. Outside nix: Jan configured through its UI settings file (`~/.local/share/Jan/data/settings.json`) with a `llama-swap` provider (`http://127.0.0.1:8080/v1`, models `[model]` and `fast`).
+
+**Why:** Jan's upstream .desktop file has an empty `Categories=`, so it didn't appear in the Plasma launcher.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
