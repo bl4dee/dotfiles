@@ -320,6 +320,14 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** Jan's upstream .desktop file has an empty `Categories=`, so it didn't appear in the Plasma launcher.
 
+### Generation 95 — 2026-12-12
+
+**Changes:** `local-ai.nix`:
+- Renamed the llama-swap models `[model]` → `[model]` and `fast` → `[model]`. The old names stay as aliases. opencode, Pi and Hermes configs follow the new names; Jan was updated in its settings file.
+- Enabled Hermes Desktop (`programs.hermes-agent.desktop.enable`), the Electron app with a "Hermes" launcher. It uses the same runtime and `~/.hermes` config as the CLI.
+
+**Why:** The model names now say which model they are; Hermes now appears in the app launcher.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
