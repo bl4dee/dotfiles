@@ -304,6 +304,16 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** A local, open-source, account-free AI stack. Lemonade held ~8 GB of VRAM and duplicated llama-swap; desktop VRAM use dropped from ~10 GB to ~2 GB.
 
+### Generation 93 — 2026-12-12
+
+**Changes:** `local-ai.nix` tuned from benchmarks:
+- `[model]` now has `-ncmoe 28`, the lowest value that fits with `-c 65536` (~11.1 GB VRAM): ~19–21 tok/s generation, ~700–820 tok/s prompt processing. `--fit on` alone did nothing because `-ngl 99` was set, so it tried to put 15.7 GB on the GPU and failed. `--moe-cache-mib` managed ~6 tok/s (only 1344 MiB of cache fits), so it isn't used.
+- Removed the `[model]` profile ([model]). Its 9.56 GiB of weights can't sit fully in VRAM beside the desktop, and partial offload gave ~2.6 tok/s. The GGUF was deleted.
+- `fast` ([model]) now runs with `--reasoning off`. It used to think before every reply. Benchmarked at 3171 tok/s pp / 85 tok/s tg.
+- Outside nix: deleted Lemonade's Docker volumes and image (~8 GB).
+
+**Why:** Make the [model] profile actually load, and drop a model that's too slow on 12 GB.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
