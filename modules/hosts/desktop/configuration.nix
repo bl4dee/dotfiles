@@ -21,6 +21,7 @@
       self.nixosModules.networking
       self.nixosModules.flatpak
       self.nixosModules.claudeDesktop
+      self.nixosModules.lemonade
       self.nixosModules.fonts
       inputs.lanzaboote.nixosModules.lanzaboote
       # self.nixosModules.openrazer  # disabled: kernel 6.18.65 API break
