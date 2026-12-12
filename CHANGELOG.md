@@ -283,6 +283,12 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** Install Lemonade. It isn't in nixpkgs (nixpkgs' `lemonade` is an unrelated clipboard tool), and Docker is one of upstream's supported Linux installs, so no custom packaging is needed. The earlier from-source attempt (untracked `pkgs/lemonade-server.nix`) is unused.
 
+### Generation 90 — 2026-12-11
+
+**Changes:** Removed `services.ollama.enable` from modules/features/common.nix (affects desktop and laptop). The models in ~/.ollama (12 GB) are left on disk.
+
+**Why:** Replaced by Lemonade Server (gen 89).
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
