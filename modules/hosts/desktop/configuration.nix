@@ -64,6 +64,57 @@
       algorithm = "zstd";
     };
 
+    # Out-of-memory protection. systemd-oomd runs by default but monitors no
+    # cgroups, so a runaway job (e.g. a 24-thread C++ nix build) filled RAM +
+    # zram and hard-froze the desktop (Dec 10 and Dec 11). earlyoom kills the
+    # biggest offender before that happens, preferring compiler/build processes
+    # and never the compositor/shell.
+    services.earlyoom = {
+      enable = true;
+      freeMemThreshold = 5; # act when <5% RAM available...
+      freeSwapThreshold = 10; # ...and <10% zram free
+      enableNotifications = true; # desktop popup saying what got killed
+      extraArgs = [
+        "--prefer"
+        "^(cc1plus|cc1|ld|ld\\.lld|lld|rustc|node|clang.*)$"
+        "--avoid"
+        "^(kwin_wayland|plasmashell|Xwayland|greetd|systemd|sshd)$"
+      ];
+    };
+
+    # Nix schedules builds by CPU count, not RAM: cores=0 gave every build all
+    # 24 threads and max-jobs=auto allowed 24 builds at once. Cap it so builds
+    # fit in 15 GB. Downloads from the binary cache are unaffected.
+    nix.settings = {
+      cores = 8;
+      max-jobs = 2;
+    };
+
+    # --- Freeze forensics ---
+    # 1. Flush the journal to disk every 15s (default 5 min), so a power-button
+    #    reset loses at most ~15s of logs.
+    services.journald.settings.Journal.SyncIntervalSec = "15s";
+    # 2. Every 10s, log RAM/zram/pressure so the lead-up to a freeze is visible:
+    #    journalctl -b -1 -u memlog | tail -30
+    systemd.services.memlog = {
+      description = "Log memory and pressure every 10s";
+      wantedBy = ["multi-user.target"];
+      serviceConfig = {
+        Restart = "always";
+        Nice = -5;
+      };
+      path = [pkgs.gawk pkgs.coreutils pkgs.procps];
+      script = ''
+        while true; do
+          mem=$(awk '/MemAvailable/{a=$2} /SwapFree/{s=$2} END{printf "avail=%dMB swapfree=%dMB", a/1024, s/1024}' /proc/meminfo)
+          psi=$(awk '{print $1"="$2}' /proc/pressure/memory | tr '\n' ' ')
+          top=$(ps -eo rss=,comm= --sort=-rss | head -3 | awk '{printf "%s:%dMB ", $2, $1/1024}')
+          echo "$mem $psi top: $top"
+          sleep 10
+        done
+      '';
+    };
+
     # GameMode — auto-sets performance governor, GPU perf mode,
     # nice -4, ioprio realtime, and scheduler tweaks while gaming
     programs.gamemode = {

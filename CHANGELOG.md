@@ -271,6 +271,12 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** nixos-eac only installs `eac-boot` in the normal system, so `sudo eac-boot` failed with "command not found" whenever run from inside the EAC boot.
 
+### Generation 88 — 2026-12-11
+
+**Changes:** hosts/desktop/configuration.nix: enabled `services.earlyoom` (kills the largest process at <5% RAM and <10% zram free, prefers compiler/linker/node processes, avoids kwin/plasmashell; shows a desktop notification). Capped Nix builds at `cores = 8`, `max-jobs = 2` (was 0/auto: all 24 threads per build, up to 24 builds). Set journald `SyncIntervalSec=15s` (default 5 min). Added a `memlog` service that logs available RAM, free zram, memory pressure and the top 3 processes every 10s (`journalctl -b -1 -u memlog | tail -30` after a freeze).
+
+**Why:** Two hard freezes (Dec 10 14:17, Dec 11 20:17) with no kernel panic, GPU error or pstore dump. The Dec 10 log ends with growing libinput "system is too slow" lag, and the Dec 11 freeze followed a from-source Lemonade nix build. Most likely memory exhaustion: systemd-oomd was running but monitored no cgroups, so nothing was killed and the system thrashed on zram. The journal sync change and memlog are there so the next freeze leaves a record.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
