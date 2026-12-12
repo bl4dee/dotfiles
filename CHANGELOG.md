@@ -277,6 +277,12 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** Two hard freezes (Dec 10 14:17, Dec 11 20:17) with no kernel panic, GPU error or pstore dump. The Dec 10 log ends with growing libinput "system is too slow" lag, and the Dec 11 freeze followed a from-source Lemonade nix build. Most likely memory exhaustion: systemd-oomd was running but monitored no cgroups, so nothing was killed and the system thrashed on zram. The journal sync change and memlog are there so the next freeze leaves a record.
 
+### Generation 89 — 2026-12-11
+
+**Changes:** New `modules/features/lemonade.nix` (imported in hosts/desktop): runs Lemonade Server (lemonade-sdk/lemonade) as the official container `ghcr.io/lemonade-sdk/lemonade-server:latest` via `virtualisation.oci-containers` (docker), published on 127.0.0.1:13305 only, with named volumes for models, backends and config. Enabled `hardware.nvidia-container-toolkit` and passed the GPU in with CDI (`--device=nvidia.com/gpu=all`). Installed the `llamacpp:cuda` backend inside the container: Llama-3.2-1B runs on the RTX 3080 at about 450 tok/s.
+
+**Why:** Install Lemonade. It isn't in nixpkgs (nixpkgs' `lemonade` is an unrelated clipboard tool), and Docker is one of upstream's supported Linux installs, so no custom packaging is needed. The earlier from-source attempt (untracked `pkgs/lemonade-server.nix`) is unused.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
