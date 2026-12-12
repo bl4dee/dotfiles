@@ -1,9 +1,27 @@
 _: {
   flake.homeModules.desktop = {pkgs, ...}: {
+    # Proton VPN is the only extension. ungoogled-chromium can't install from the
+    # Chrome Web Store, so it is pinned here and doesn't update by itself.
+    # To update: bump version, set sha256 = "" and rebuild to get the new hash.
+    programs.chromium = {
+      enable = true;
+      package = pkgs.ungoogled-chromium;
+      extensions = [
+        {
+          id = "jplgfhpmjnbigmhklmmbgecoobifkmpa"; # Proton VPN: Fast & Secure
+          version = "1.3.15";
+          crxPath = pkgs.fetchurl {
+            name = "proton-vpn.crx";
+            url = "https://clients2.google.com/service/update2/crx?response=redirect&acceptformat=crx2,crx3&prodversion=158.0.8127.88&x=id%3Djplgfhpmjnbigmhklmmbgecoobifkmpa%26installsource%3Dondemand%26uc";
+            sha256 = "10g5fp1r8am5zhbmfw5scajrd3k513dx0f7mbznbfk33sqqqjd53";
+          };
+        }
+      ];
+    };
+
     home.packages = with pkgs; [
       # browsers
       firefox
-      ungoogled-chromium
       tor
       torsocks
 
@@ -29,9 +47,6 @@ _: {
       # vesktop: moved to flatpak (dev.vencord.Vesktop); nixpkgs lagged at 1.6.9, which Discord/Vencord updates broke
       zoom-us
       weechat
-
-      # browsers
-      ungoogled-chromium
 
       # productivity
       libreoffice

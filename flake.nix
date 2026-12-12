@@ -31,6 +31,19 @@
     nixos-eac.url = "github:jaxxen-dev/nixos-eac";
     # Epic launcher wrapper + Fortnite FPS settings (my public guide)
     fortnite-fps.url = "github:bl4dee/fortnite-linux-fps-guide";
+    # llama.cpp source, newer than nixpkgs' ([model] support); built in local-ai.nix
+    llama-cpp = {
+      url = "github:ggml-org/llama.cpp";
+      flake = false;
+    };
+    # Hermes patches patchelf with a fix written for 0.19.2, but nixpkgs reverted to
+    # 0.15.2, so the build fails on current channels (NousResearch/hermes-agent#154275,
+    # fix PR #152542 not merged). Pin its nixpkgs to f9a75f41 (2026-11-05, patchelf 0.19.2)
+    # until that lands; the system's own nixpkgs is unaffected.
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      inputs.nixpkgs.url = "github:NixOS/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
+    };
     # don't follow nixpkgs here, keeps flakehub cache hits
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
   };

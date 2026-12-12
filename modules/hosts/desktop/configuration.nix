@@ -21,7 +21,7 @@
       self.nixosModules.networking
       self.nixosModules.flatpak
       self.nixosModules.claudeDesktop
-      self.nixosModules.lemonade
+      self.nixosModules.localAi # replaces lemonade (held ~8 GB VRAM)
       self.nixosModules.fonts
       inputs.lanzaboote.nixosModules.lanzaboote
       # self.nixosModules.openrazer  # disabled: kernel 6.18.65 API break
@@ -154,6 +154,7 @@
     imports = [
       self.nixosModules.desktopBase
       self.nixosModules.nvidia
+      self.nixosModules.gpuUnlock
       inputs.fortnite-fps.nixosModules.default
       inputs.nixos-eac.nixosModules.default
       self.nixosModules.eacBootEverywhere

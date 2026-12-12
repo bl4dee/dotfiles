@@ -289,6 +289,21 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** Replaced by Lemonade Server (gen 89).
 
+### Generation 92 — 2026-12-12
+
+**Changes:**
+- New `modules/features/local-ai.nix` (desktop only), replacing Lemonade (`lemonade.nix` is no longer imported; its Docker volumes are still on disk):
+  - llama.cpp built from upstream source (flake input `llama-cpp`, `87fc32a`) with CUDA for sm_86 only. nixpkgs' llama-cpp 1.1.0 (commit 1715275) predates [model] support (llama.cpp PR #33626).
+  - CUDA binary cache `cache.nixos-cuda.org` (as `extra-substituters`).
+  - `services.llama-swap` on 127.0.0.1:8080 with profiles `[model]` ([model] [quant]), `[model]` ([model] [model] [model] [quant], MTP on) and `fast` ([model]); ttl 900 s; 8 threads pinned to the P-cores (`-C 5555`). Models live in `/srv/models`.
+  - `programs.appimage` + binfmt; packages `hf`, Jan, Pi (`pi-coding-agent`).
+  - home-manager: opencode `opencode.json`, Pi `~/.pi/agent/models.json` and Hermes Agent (flake input, CLI only, provider `custom`), all pointed at llama-swap.
+  - Hermes's nixpkgs is pinned to `f9a75f41` (patchelf 0.19.2). Its patchelf patch fails on 0.15.2 (NousResearch/hermes-agent#154275); drop the pin when PR #152542 is merged.
+- Also in this build (made in another session): `modules/features/gpu-unlock.nix` (Zagitta/gpu-unlock, lifts the GeForce FP16/BF16 half-rate cap; loads from the initrd, so it needs a reboot) and the ungoogled-chromium change in `modules/home/desktop.nix` (`programs.chromium` with the Proton VPN extension pinned).
+- Generation 91 (2026-12-12 01:55) was built but not logged; what it contained is unknown.
+
+**Why:** A local, open-source, account-free AI stack. Lemonade held ~8 GB of VRAM and duplicated llama-swap; desktop VRAM use dropped from ~10 GB to ~2 GB.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
