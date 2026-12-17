@@ -574,6 +574,18 @@
         "type": "github"
       }
     },
+    "private": {
+      "flake": false,
+      "locked": {
+        "path": "./private-stub",
+        "type": "path"
+      },
+      "original": {
+        "path": "./private-stub",
+        "type": "path"
+      },
+      "parent": []
+    },
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
@@ -639,6 +651,7 @@
         "nix-index-database": "nix-index-database",
         "nixos-eac": "nixos-eac",
         "nixpkgs": "nixpkgs_4",
+        "private": "private",
         "treefmt": "treefmt",
         "wrapper-modules": "wrapper-modules"
       }

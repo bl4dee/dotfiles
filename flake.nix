@@ -31,7 +31,7 @@
     nixos-eac.url = "github:jaxxen-dev/nixos-eac";
     # Epic launcher wrapper + Fortnite FPS settings (my public guide)
     fortnite-fps.url = "github:bl4dee/fortnite-linux-fps-guide";
-    # llama.cpp source, newer than nixpkgs' ([model] support); built in local-ai.nix
+    # llama.cpp source, newer than nixpkgs'; used by the private local AI module
     llama-cpp = {
       url = "github:ggml-org/llama.cpp";
       flake = false;
@@ -44,6 +44,12 @@
       url = "github:NousResearch/hermes-agent";
       inputs.nixpkgs.url = "github:NixOS/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
     };
+    # Private local AI module. The repo copy is an empty placeholder; the desktop's
+    # `rebuild` alias swaps in ~/nix-private with --override-input. Never pushed.
+    private = {
+      url = "path:./private-stub";
+      flake = false;
+    };
     # don't follow nixpkgs here, keeps flakehub cache hits
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
   };
@@ -51,5 +57,10 @@
   outputs = inputs:
     inputs.flake-parts.lib.mkFlake
     {inherit inputs;}
-    (inputs.import-tree ./modules);
+    {
+      imports = [
+        (inputs.import-tree ./modules)
+        "${inputs.private}/local-ai.nix"
+      ];
+    };
 }

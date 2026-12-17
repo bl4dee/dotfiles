@@ -63,8 +63,8 @@ _: {
         diff = "batdiff";
         grep = "batgrep";
         open = "xdg-open";
-        rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles";
-        update = "nix flake update --flake ~/dotfiles && sudo nixos-rebuild switch --flake ~/dotfiles";
+        rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles $([ -d ~/nix-private ] && echo --override-input private path:$HOME/nix-private)";
+        update = "nix flake update --flake ~/dotfiles && sudo nixos-rebuild switch --flake ~/dotfiles $([ -d ~/nix-private ] && echo --override-input private path:$HOME/nix-private)";
         gc = "sudo nix-collect-garbage -d && nix-collect-garbage -d";
         cc = "claude --dangerously-skip-permissions";
       };
