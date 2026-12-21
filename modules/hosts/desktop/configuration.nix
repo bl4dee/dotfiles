@@ -46,7 +46,6 @@
     boot.kernelModules = ["kvm-intel"];
     boot.extraModprobeConfig = ''
       options kvm-intel nested=1
-      options it87 ignore_resource_conflict=1 force_id=0x8689
       options hid_apple fnmode=2
       options iwlwifi power_save=0
       options iwlmvm power_scheme=1

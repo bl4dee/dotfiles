@@ -306,6 +306,14 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** keep the signed EAC kernel current so Fortnite's anti-cheat keeps accepting the boot. Built with `nixos-rebuild boot` (`--override-input private path:$HOME/nix-private`); enter it with `sudo eac-boot`.
 
+### Generation 98 — 2026-12-20
+
+**Changes:**
+- `hardware.nix`: replaced the leftover `hardware.cpu.amd.updateMicrocode` with `hardware.cpu.intel.updateMicrocode = true`. Microcode now loads early as 0x137 (nixpkgs microcode-intel 20261110) instead of the BIOS's 0x12F; BIOS 8.02 is still installed (9.02 only ships 0x133).
+- Sensors: dropped the Gigabyte-era `it87` module, its out-of-tree package and `options it87 ...`; load in-tree `nct6775` instead. Detects the ASRock B760M Pro-A/D4's NCT6798D (fans, SYSTIN/CPUTIN/AUXTIN); no `acpi_enforce_resources=lax` needed. In-tree, so it is also available in the EAC boot.
+
+**Why:** config still carried settings from the old AMD and Gigabyte Z690 boards, so Intel microcode updates and motherboard fan/temperature sensors were missing.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):

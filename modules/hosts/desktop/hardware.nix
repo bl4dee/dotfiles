@@ -1,6 +1,5 @@
 _: {
   flake.nixosModules.desktopHardware = {
-    config,
     lib,
     pkgs,
     modulesPath,
@@ -12,10 +11,9 @@ _: {
 
     boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "sd_mod"];
     boot.initrd.kernelModules = [];
-    boot.kernelModules = ["kvm-intel" "it87" "hid_apple"];
-    # it87 out-of-tree driver; optional because the EAC boot (nixos-eac) uses CachyOS's signed
-    # kernel, which has no such package (its in-tree it87 is used there).
-    boot.extraModulePackages = builtins.filter (p: p != null) [(config.boot.kernelPackages.it87 or null)];
+    # nct6775: Nuvoton Super I/O on the ASRock B760M Pro-A/D4 (fans, voltages, board temps).
+    # In-tree, so it also loads in the EAC boot. (it87 was for the old Gigabyte Z690.)
+    boot.kernelModules = ["kvm-intel" "nct6775" "hid_apple"];
 
     # Root filesystem is btrfs on nvme0n1p2 with subvolumes.
     # The previous ext4 sda2 entries pointed to a separate, unmounted disk
@@ -57,6 +55,7 @@ _: {
     networking.useDHCP = lib.mkDefault true;
 
     nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-    hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+    # Early-load Intel microcode (nixpkgs has newer revisions than the BIOS ships, e.g. 0x137 vs 0x12F).
+    hardware.cpu.intel.updateMicrocode = true;
   };
 }
