@@ -34,7 +34,7 @@ _: {
       libvirt
       dnsmasq
       phodav
-      virtio-win        # virtio drivers ISO (handy if a Windows guest ever appears)
+      # virtio-win      # disabled 2026-12-20: ~530 MB ISO from slow fedorapeople mirror; re-enable for a Windows VM
     ];
   };
 }

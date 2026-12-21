@@ -297,6 +297,15 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 - Generation 91 (2026-12-12 01:55) was built but not logged; what it contained is unknown.
 
 
+### Generation 97 — 2026-12-20
+
+**Changes:**
+- `nix flake update nixos-eac`: 6946533 (2026-12-06) → e7d94c1 (2026-12-19). Picks up the CachyOS EAC kernel 7.3.9-1 and the fix for the EAC kernel override recursing.
+- `modules/features/virtualization.nix`: commented out `virtio-win` (Windows VM driver ISO, ~530 MB from the slow fedorapeople mirror; it stalled the rebuild). Re-enable it if a Windows guest is ever set up.
+- Generation 96 (2026-12-16, private local AI input moved out of the repo) was not logged separately.
+
+**Why:** keep the signed EAC kernel current so Fortnite's anti-cheat keeps accepting the boot. Built with `nixos-rebuild boot` (`--override-input private path:$HOME/nix-private`); enter it with `sudo eac-boot`.
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
