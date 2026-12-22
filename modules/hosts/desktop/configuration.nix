@@ -115,6 +115,49 @@
       '';
     };
 
+    # Mic voice EQ: virtual source "Mic (Deep Voice)" = Brio 101 mic + warmth.
+    # Pick it as the input device in Discord. HP 80 Hz (desk thumps), +4 dB
+    # low shelf 160 Hz (depth), -2.5 dB 400 Hz (webcam boxiness), -2 dB 4.5 kHz
+    # (harshness), -2 dB shelf above 10 kHz (hiss).
+    services.pipewire.extraConfig.pipewire."91-voice-eq" = {
+      "context.modules" = [
+        {
+          name = "libpipewire-module-filter-chain";
+          args = {
+            "node.description" = "Mic (Deep Voice)";
+            "media.name" = "Mic (Deep Voice)";
+            "filter.graph" = {
+              nodes = [
+                { type = "builtin"; name = "hp"; label = "bq_highpass"; control = { Freq = 80.0; Q = 0.707; }; }
+                { type = "builtin"; name = "warm"; label = "bq_lowshelf"; control = { Freq = 160.0; Q = 0.707; Gain = 4.0; }; }
+                { type = "builtin"; name = "mud"; label = "bq_peaking"; control = { Freq = 400.0; Q = 1.0; Gain = -2.5; }; }
+                { type = "builtin"; name = "harsh"; label = "bq_peaking"; control = { Freq = 4500.0; Q = 1.4; Gain = -2.0; }; }
+                { type = "builtin"; name = "smooth"; label = "bq_highshelf"; control = { Freq = 10000.0; Q = 0.707; Gain = -2.0; }; }
+              ];
+              links = [
+                { output = "hp:Out"; input = "warm:In"; }
+                { output = "warm:Out"; input = "mud:In"; }
+                { output = "mud:Out"; input = "harsh:In"; }
+                { output = "harsh:Out"; input = "smooth:In"; }
+              ];
+            };
+            "audio.channels" = 1;
+            "audio.position" = ["MONO"];
+            "capture.props" = {
+              "node.name" = "capture.voice_eq";
+              "node.passive" = true;
+              "target.object" = "alsa_input.usb-046d_Brio_101_2545AP80DQB8-02.mono-fallback";
+              "stream.dont-remix" = true;
+            };
+            "playback.props" = {
+              "node.name" = "voice_eq_source";
+              "media.class" = "Audio/Source";
+            };
+          };
+        }
+      ];
+    };
+
     # GameMode — auto-sets performance governor, GPU perf mode,
     # nice -4, ioprio realtime, and scheduler tweaks while gaming
     programs.gamemode = {

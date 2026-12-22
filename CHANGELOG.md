@@ -314,6 +314,14 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** config still carried settings from the old AMD and Gigabyte Z690 boards, so Intel microcode updates and motherboard fan/temperature sensors were missing.
 
+### Generation 99 — 2026-12-21
+
+**Changes:**
+- `modules/hosts/desktop/configuration.nix`: PipeWire filter-chain `91-voice-eq` adds a virtual mic "Mic (Deep Voice)" (`voice_eq_source`) fed by the Brio 101 webcam mic. EQ: high-pass 80 Hz, +4 dB low shelf at 160 Hz, -2.5 dB at 400 Hz, -2 dB at 4.5 kHz, -2 dB high shelf above 10 kHz. Select it as the input in Discord. Tweak depth via `Gain` on the `warm` node.
+- Not in nix: JamesDSP (`~/.config/jamesdsp`) got two presets. "Music" is the old bass-heavy setup. "Gaming" is for footsteps: bass boost/crossfeed/compander off, -3 dB low end, +1 to +3 dB at 1.6-6.3 kHz. Switch with `jamesdsp --load-preset Gaming|Music`.
+
+**Why:** a warmer, deeper mic voice in voice chat without overdoing it. The switch reported status 4 only because `libvirtd` failed. That failure predates this generation: its TPM-sealed `/var/lib/libvirt/secrets/secrets-encryption-key` was sealed to the old Gigabyte board's TPM. PipeWire needs a restart after the switch (`systemctl --user restart pipewire wireplumber`).
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):
