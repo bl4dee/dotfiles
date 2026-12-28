@@ -50,6 +50,11 @@
       url = "path:./private-stub";
       flake = false;
     };
+    # SF Pro, extracted from Apple's official DMG (not in nixpkgs)
+    apple-fonts = {
+      url = "github:Lyndeno/apple-fonts.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # don't follow nixpkgs here, keeps flakehub cache hits
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
   };

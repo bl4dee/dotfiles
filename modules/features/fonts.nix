@@ -1,4 +1,4 @@
-_: {
+{inputs, ...}: {
   flake.nixosModules.fonts = {pkgs, ...}: {
     fonts = {
       enableDefaultPackages = true;
@@ -8,6 +8,9 @@ _: {
         # the whole Google Fonts library (~1500 families: Inter, Roboto, Lato,
         # Montserrat, Poppins, Playfair, IBM Plex, Lexend, Merriweather, ...)
         google-fonts
+
+        # Apple San Francisco: SF Pro, SF Pro Display / Text / Rounded
+        inputs.apple-fonts.packages.${pkgs.stdenv.hostPlatform.system}.sf-pro
 
         # full Unicode coverage + emoji
         noto-fonts
@@ -65,6 +68,24 @@ _: {
         material-design-icons
         material-symbols
       ];
+
+      # CSS `font-family: -apple-system, sans-serif` only means something on
+      # Apple systems; map the Apple names to SF Pro here. binding="same" makes
+      # browsers accept the substitute instead of skipping to the next family.
+      fontconfig.localConf = ''
+        <?xml version="1.0"?>
+        <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+        <fontconfig>
+          <alias binding="same">
+            <family>-apple-system</family>
+            <prefer><family>SF Pro</family></prefer>
+          </alias>
+          <alias binding="same">
+            <family>BlinkMacSystemFont</family>
+            <prefer><family>SF Pro</family></prefer>
+          </alias>
+        </fontconfig>
+      '';
     };
   };
 }

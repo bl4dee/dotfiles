@@ -87,6 +87,7 @@ _: {
       # ai
       claude-code
       opencode
+      t3code # desktop/web GUI for claude-code, opencode, etc.
 
       # editors and ides
       vscode

@@ -322,6 +322,22 @@ _Entries below are logged automatically by Claude Code after each rebuild._
 
 **Why:** a warmer, deeper mic voice in voice chat without overdoing it. The switch reported status 4 only because `libvirtd` failed. That failure predates this generation: its TPM-sealed `/var/lib/libvirt/secrets/secrets-encryption-key` was sealed to the old Gigabyte board's TPM. PipeWire needs a restart after the switch (`systemctl --user restart pipewire wireplumber`).
 
+### Generation 100 — 2026-12-25
+
+**Changes:**
+- `modules/home/desktop.nix`: added `mission-center` (Task Manager-style system monitor).
+- `modules/home/development.nix`: added `t3code` (GUI for claude-code, opencode, etc.; pulls in codex and electron).
+
+**Why:** not recorded at the time; logged afterwards together with generation 101.
+
+### Generation 101 — 2026-12-27
+
+**Changes:**
+- `flake.nix`: new input `apple-fonts` (Lyndeno/apple-fonts.nix), which extracts SF Pro from Apple's official DMG. Not in nixpkgs.
+- `modules/features/fonts.nix`: installs `sf-pro` (SF Pro, Display, Text, Rounded; ~310 MB) and adds fontconfig aliases mapping `-apple-system` and `BlinkMacSystemFont` to SF Pro. The default `sans-serif` is unchanged.
+
+**Why:** have San Francisco available, and make CSS `font-family: -apple-system, sans-serif` render in it. Checked in Chromium and Firefox. Test with `fc-match ':family=-apple-system'` (without `:family=` the dashes are misparsed).
+
 ## Fortnite / EAC
 
 One-time firmware setup (done 2026-12-06):

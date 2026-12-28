@@ -80,6 +80,9 @@ _: {
       remmina
       proton-vpn
 
+      # system monitoring
+      mission-center # Task Manager-style CPU/RAM/disk/GPU monitor; nixpkgs wires in the NVIDIA driver libs
+
       # misc
       spotify
     ];
